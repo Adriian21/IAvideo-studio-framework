@@ -57,7 +57,7 @@ Con tu cuenta de Claude (tokens) para máxima calidad:
 - Claude: `openrouter/anthropic/claude-opus-5.5`, `openrouter/anthropic/claude-sonnet-5.5`, `openrouter/anthropic/claude-haiku-5.5`
 - Gratis: `opencode/deepseek-v4.1-flash-free`, `openrouter/z-ai/glm-5.3:free`, `opencode/nemotron-3.5-super-vl-free`
 
-Los gratis se listan con `opencode models` o desde `/models` en OpenCode. El esfuerzo se elige como variante del modelo (`low`, `high`, `max`, etc.).
+Los gratis se listan con `opencode models` o desde `/models` en OpenCode. El esfuerzo se elige como variante del modelo (`low`, `high`, `max`, etc.). Los tiers gratis tienen rate limits: para producción pesada, usá Claude. Si tu cuenta no expone 5.5, usá el Opus/Sonnet más reciente disponible.
 
 ## Uso
 
