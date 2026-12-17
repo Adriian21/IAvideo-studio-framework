@@ -1,0 +1,7 @@
+# IDs de chat verificables con `opencode models` (fecha: 2026-12-17)
+opencode/deepseek-v4.1-flash-free
+openrouter/z-ai/glm-5.3:free
+opencode/nemotron-3.5-super-vl-free
+openrouter/anthropic/claude-opus-5.5
+openrouter/anthropic/claude-sonnet-5.5
+openrouter/anthropic/claude-haiku-5.5

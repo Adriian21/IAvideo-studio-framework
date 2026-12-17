@@ -1,0 +1,36 @@
+# repo	subpath	install_as	group	notes
+@curated	motion-design-render	motion-design-render	core	Skill curada y portable; render local HTML seek(t) -> Playwright -> ffmpeg
+cinematic-video-master	.	cinematic-video-master	core	Un solo skill con references/; específico de Muse Video
+universal-video-skills	skills/assembly-and-delivery	assembly-and-delivery	core	ffmpeg concat/export
+universal-video-skills	skills/character-consistency	character-consistency	core	Registro de assets y consistencia
+universal-video-skills	skills/cinematic-direction	cinematic-direction	core	Lenguaje de cámara, luz y color
+universal-video-skills	skills/dialogue-and-audio	dialogue-and-audio	core	VO, subtítulos, mezcla
+universal-video-skills	skills/editing-existing-footage	editing-existing-footage	core	Edit plans y repurposing
+universal-video-skills	skills/model-adapters	model-adapters	core	Adaptadores Muse/Veo/Sora/Kling/etc.
+universal-video-skills	skills/muse-google-veo-web	muse-google-veo-web	core	Flujo Veo vía Google Flow; requiere Google AI Pro
+universal-video-skills	skills/story-and-shots	story-and-shots	core	Beats, storyboard, gates
+universal-video-skills	skills/video-prompt-craft	video-prompt-craft	core	Gramática de prompts y negativos
+universal-video-skills	skills/video-qa	video-qa	core	QA por frames; contact_sheet.py e identity_score.py
+ai-film-skills	.claude/skills/video-prompt-director	video-prompt-director	optional	Prompts para Seedance; generación paga
+cinewright	plugins/cinewright/skills/cinewright	cinewright	optional	Plugin core de cinewright (entrada)
+cinewright	plugins/cinewright/skills/cinewright-analyze	cinewright-analyze	optional	Análisis de video/notación fílmica
+cinewright	plugins/cinewright/skills/cinewright-continuity	cinewright-continuity	optional	Continuidad
+cinewright	plugins/cinewright/skills/cinewright-genvideo	cinewright-genvideo	optional	Tarjetas de modelos y prompts
+cinewright	plugins/cinewright/skills/cinewright-qc	cinewright-qc	optional	QC con ffmpeg/Ollama
+cinewright	plugins/cinewright/skills/cinewright-shots	cinewright-shots	optional	Decoupage y planos
+motion-design-skill	skills/motion-design	ui-motion-principles	optional	Renombrado para evitar colisión; animación de UI
+cinematic-video-skill-remotion	.	cinematic-video-remotion	optional	Pipeline Remotion; revisar licencia comercial de Remotion
+last30days-skill	skills/last30days	last30days	optional	Investigación social opt-in; revisar notas de seguridad
+social-media-research-skills	skills/ad-library-teardown	ad-library-teardown	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/audience-research	audience-research	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/comment-mining	comment-mining	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/competitor-social-research	competitor-social-research	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/content-repurposing	content-repurposing	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/creator-profile-teardown	creator-profile-teardown	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/influencer-prospecting	influencer-prospecting	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/outlier-post-finder	outlier-post-finder	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/product-demand-research	product-demand-research	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/scrapecreators-api	scrapecreators-api	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/social-listening-brief	social-listening-brief	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/transcript-intelligence	transcript-intelligence	paid	Requiere SCRAPECREATORS_API_KEY paga
+social-media-research-skills	skills/trend-discovery	trend-discovery	paid	Requiere SCRAPECREATORS_API_KEY paga

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check manifest
+        run: bash scripts/check-manifest.sh
+      - name: Installer tests (offline)
+        run: bash tests/test-install.sh
+      - name: Models script tests (offline)
+        run: bash tests/test-models.sh
+      - name: Shell syntax
+        run: |
+          bash -n setup-muse-framework.sh
+          bash -n scripts/install.sh
+          bash -n scripts/doctor.sh
+          bash -n scripts/verify-models.sh
+          bash -n scripts/check-manifest.sh
+          bash -n tests/test-install.sh
+          bash -n tests/test-models.sh
+          bash -n tests/test-render.sh
+      - name: Help flags
+        run: |
+          bash scripts/install.sh --help >/dev/null
+          bash scripts/doctor.sh --help >/dev/null
+          bash scripts/verify-models.sh --help >/dev/null
+          bash scripts/check-manifest.sh --help >/dev/null
+
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install playwright + chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: End-to-end render test
+        run: RENDER_PYTHON=python REQUIRE_RENDER=1 bash tests/test-render.sh

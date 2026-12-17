@@ -1,66 +1,105 @@
 # Muse Video Studio Framework
 
-Framework modular de skills para producción de video AI.
+Framework modular de skills para producción de video, con un camino **100% gratis y local** para crear tu primer video sin gastar un centavo: HTML determinista → Playwright/Chromium → ffmpeg.
 
 **Repo:** https://github.com/Adriian21/muse-video-studio-framework
 
-## Instalación rápida (recomendada)
+- Sin copias parciales ni stubs: este repo contiene un **manifiesto pinneado por SHA**, un **instalador real**, un **skill curado propio** (`motion-design-render`) y documentación.
+- Cada repo upstream se clona en un commit fijo y verificado (no se sigue `main` a ciegas).
+- Las skills se copian a la carpeta de tu agente (OpenCode o Claude Code) con marcador de propiedad para no pisar skills ajenas.
+
+## Instalación
+
+No uses `curl | bash`. Cloná o descargá el repo, revisalo y ejecutalo localmente:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Adriian21/muse-video-studio-framework/main/setup-muse-framework.sh)
+git clone https://github.com/Adriian21/muse-video-studio-framework.git
+cd muse-video-studio-framework
+bash scripts/doctor.sh          # opcional: chequea dependencias
+bash scripts/install.sh --dry-run
+bash scripts/install.sh --agent opencode   # o: --agent claude | --agent none
 ```
 
-O descargá y ejecutá el script localmente.
+Opciones principales de `scripts/install.sh`:
 
-## Skills incluidos
+| Opción | Qué hace |
+|--------|----------|
+| `--dir DIR` | Carpeta base (default `${XDG_DATA_HOME:-$HOME/.local/share}/muse-framework`) |
+| `--agent opencode\|claude\|auto\|none` | Dónde copiar las skills (default `auto`) |
+| `--agent-dir DIR` | Copia las skills directo a `DIR` (ignora `--agent`) |
+| `--group core\|optional\|paid\|all` | Grupo de skills; default `core`; acepta coma y repetición |
+| `--only NOMBRES` | Instala solo repos/skills indicados (coma); ignora `--group` |
+| `--manifest-dir DIR` | Manifiesto alternativo (tests/desarrollo) |
+| `--force` | Sobrescribe skills del agente no gestionadas por el framework |
+| `--dry-run` | Muestra el plan sin crear ni modificar nada |
+| `--uninstall` | Quita del agente las skills gestionadas por este instalador |
+| `--help` | Ayuda |
 
-### Core (del post original)
-| Skill | Repo | Descripción |
-|-------|------|-------------|
-| cinematic-video-master | tianlaiyinge/cinematic-video-master | Dirección cinematográfica + QA por frames |
-| motion-design-skill | LottieFiles/motion-design-skill | Disney 12 + motion principles |
-| nuwa-skill | alchaincyf/nuwa-skill | Destilación de pensamiento |
-| last30days-skill | mvanhorn/last30days-skill | Investigación multi-fuente |
-| social-media-research-skills | ScrapeCreators/social-media-research-skills | Investigación social |
+Para actualizar, volvé a correr el mismo comando: los repos se sincronizan al SHA del manifiesto y las skills se reinstalan.
 
-### Adicionales (encontrados)
-| Skill | Repo | Descripción |
-|-------|------|-------------|
-| universal-video-skills | svenkatreddy/universal-video-skills | Pack vendor-neutral |
-| cinematic-video-skill | mylxsw/cinematic-video-skill | Motion graphics con Remotion |
-| claude-motion-design | howseen-ai/claude-motion-design | Motion design en código puro |
-| cinewright | m4bwav/cinewright | Continuidad y film craft |
-| ai-film-skills | nigo-studio/ai-film-skills | Prompt + character consistency |
+`setup-muse-framework.sh` (raíz) sigue existiendo como envoltorio de compatibilidad que llama a `scripts/install.sh`; no funciona si lo descargás suelto.
 
-## Modelos y esfuerzos recomendados
+## Grupos de skills
 
-Con tu cuenta de Claude (tokens) para máxima calidad:
+| Grupo | Cantidad | Qué incluye |
+|-------|----------|-------------|
+| `core` (default) | 12 | `motion-design-render` (curado), `cinematic-video-master`, pack `universal-video-skills` (10 skills) |
+| `optional` | 10 | `cinewright` (6 skills core), `ui-motion-principles` (LottieFiles renombrada), `video-prompt-director`, `cinematic-video-remotion`, `last30days` |
+| `paid` | 13 | `social-media-research-skills` (requiere API key paga de ScrapeCreators) |
 
-| Tarea | Modelo | Esfuerzo |
-|-------|--------|----------|
-| Dirección cinematográfica | Claude Opus 5.5 | Alto (`xhigh`) |
-| Investigación (last30days) | **DeepSeek V4.1 Flash Free** (OpenCode) | Máximo (`max`) |
-| Motion design | Claude Sonnet 5.5 | Medio-Alto (`high`) |
-| Nuwa (destilación) | Claude Opus 5.5 | Alto (`xhigh`) |
-| QA de frames | Claude Sonnet 5.5 | Bajo-Medio (`low`) |
+Catálogo completo, SHAs, licencias y exclusiones en [docs/skills-catalog.md](docs/skills-catalog.md).
 
-### Alternativas 100% gratis (OpenCode / OpenRouter)
+## Primer video gratis (0 USD)
 
-| Tarea | Modelo gratis | Esfuerzo |
-|-------|---------------|----------|
-| Dirección / Nuwa | GLM 5.3 Free — OpenRouter | Máximo (`max`) |
-| Investigación (last30days) | DeepSeek V4.1 Flash Free — OpenCode | Máximo (`max`) |
-| Motion design | DeepSeek V4.1 Flash Free — OpenCode | Máximo (`max`) |
-| QA de frames | Nemotron 3.5 Super VL Free — OpenCode | Bajo (`low`) |
+Requisitos: Python 3.9+, Playwright + Chromium, y `ffmpeg` (o `imageio-ffmpeg`).
 
-**IDs exactos:**
-- Claude: `openrouter/anthropic/claude-opus-5.5`, `openrouter/anthropic/claude-sonnet-5.5`, `openrouter/anthropic/claude-haiku-5.5`
-- Gratis: `opencode/deepseek-v4.1-flash-free`, `openrouter/z-ai/glm-5.3:free`, `opencode/nemotron-3.5-super-vl-free`
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install playwright
+playwright install chromium
 
-Los gratis se listan con `opencode models` o desde `/models` en OpenCode. El esfuerzo se elige como variante del modelo (`low`, `high`, `max`, etc.). Los tiers gratis tienen rate limits: para producción pesada, usá Claude. Si tu cuenta no expone 5.5, usá el Opus/Sonnet más reciente disponible.
-
-## Uso
-
+python curated/motion-design-render/scripts/render.py examples/first-video/film.html \
+  --probe 0,0.5,1.0,1.9 --probe-out /tmp/probe
+python curated/motion-design-render/scripts/render.py examples/first-video/film.html \
+  --out /tmp/first-video.mp4 --width 960 --height 540 --fps 30
 ```
-启动人像大师
+
+Guía completa paso a paso (incluido cómo usar las skills de guion, prompts y QA sin pagar APIs): [docs/pipeline-0-usd.md](docs/pipeline-0-usd.md).
+
+## Modelos y esfuerzos
+
+Fecha de verificación: 2026-12-17. Detalle en [docs/models.md](docs/models.md).
+
+- **Claude Code CLI con tu suscripción**: `claude --model opus --effort high` / `sonnet` / `haiku` (no usa API key de pago si estás logueado con tu cuenta).
+- **OpenCode/OpenRouter gratis (chat)**: `opencode/deepseek-v4.1-flash-free`, `openrouter/z-ai/glm-5.3:free`, `opencode/nemotron-3.5-super-vl-free` (este último requiere activar el opt-in de privacidad).
+- **OpenCode/OpenRouter pagos**: los IDs `openrouter/anthropic/...` se facturan en OpenRouter; con límite $0 fallan.
+- **Generación AI de video/imagen**: no es gratis de forma confiable; en esta máquina los modelos de media de OpenCode/OpenRouter fallan por saldo/límite. El pipeline 0 USD es render local por código + LLMs de chat gratis.
+
+Verificá los IDs de chat con:
+
+```bash
+bash scripts/verify-models.sh
 ```
+
+## Documentación
+
+- [SETUP.md](SETUP.md) — instalación y uso con agentes
+- [docs/pipeline-0-usd.md](docs/pipeline-0-usd.md) — flujo completo gratis con render local probado
+- [docs/models.md](docs/models.md) — modelos, IDs y esfuerzos verificados
+- [docs/skills-catalog.md](docs/skills-catalog.md) — catálogo de skills, SHAs, licencias y avisos
+- [docs/troubleshooting.md](docs/troubleshooting.md) — problemas comunes y soluciones
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — atribuciones MIT de los repos upstream
+- [CHANGELOG.md](CHANGELOG.md) — cambios del refactor
+
+## Tests
+
+```bash
+bash scripts/check-manifest.sh
+bash tests/test-install.sh     # offline, repos git locales
+bash tests/test-models.sh      # offline, opencode falso
+RENDER_PYTHON=python3 REQUIRE_RENDER=1 bash tests/test-render.sh   # requiere playwright + ffmpeg
+```
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Las skills upstream mantienen sus propias licencias MIT; `cinematic-video-remotion` usa Remotion, con licencia comercial para empresas grandes.

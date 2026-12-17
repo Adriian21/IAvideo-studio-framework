@@ -1,0 +1,9 @@
+# repo	url	sha	group	license	cost	deps	notes
+universal-video-skills	https://github.com/svenkatreddy/universal-video-skills.git	b754ac289af13165f14d9e30a772dcb78050bf3e	core	MIT	free	python3, ffmpeg (torch opcional)	Pack base de 10 skills; scripts locales probados
+cinematic-video-master	https://github.com/tianlaiyinge/cinematic-video-master.git	00a870af00dc5d2138cb676df7ddba048db15b07	core	MIT	free	ninguna (solo texto)	Módulos para Muse Video; límite ~10s por clip
+cinematic-video-skill-remotion	https://github.com/mylxsw/cinematic-video-skill.git	0fbcccc997f594352dfca1c82cafd389667a264a	optional	MIT + Remotion propio	free (licencia Remotion paga para empresas)	node>=18, ffmpeg, python3, uv, chromium	Pipeline Remotion; setup.sh descarga fuentes sin checksum
+cinewright	https://github.com/m4bwav/cinewright.git	0113660fe35383c68642e8efc8298fd5ab7f4b26	optional	MIT	free (Ollama local opcional)	python3, ffmpeg	Se instala solo el plugin core (6 skills); craft/dev excluidos
+motion-design-skill	https://github.com/LottieFiles/motion-design-skill.git	d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb	optional	MIT	free	ninguna	Principios de animación de UI; se instala como ui-motion-principles
+ai-film-skills	https://github.com/nigo-studio/ai-film-skills.git	d975e617e46377673dc7161a9acda2834854e7c6	optional	MIT	free (Seedance es pago)	ninguna (solo texto)	Se instala video-prompt-director; character-consistency se omite por colisión
+last30days-skill	https://github.com/mvanhorn/last30days-skill.git	736e2ea715d52645f14542f448980166d49d5a05	optional	MIT	free con claves para la mayoría de fuentes	python3>=3.12, claves opcionales, yt-dlp	Opt-in: lee cookies de X con consentimiento, autoinstala npx/brew, plugin hook
+social-media-research-skills	https://github.com/ScrapeCreators/social-media-research-skills.git	20905eda7cf7f77c806479e74f0cc7f98be41258	paid	MIT	requiere API key paga	SCRAPECREATORS_API_KEY, red	No instalar por defecto; solo con --group paid/all
