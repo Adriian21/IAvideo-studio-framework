@@ -1,31 +1,49 @@
 # Muse Video Studio Framework
 
-Framework modular de skills + herramientas para convertir Muse (o Claude Code / Codex / Gemini) en un estudio completo de creación de short videos.
+Framework modular de skills para producción de video AI.
 
-Basado en el post de @zhngly165618 y los repositorios originales.
+**Repo:** https://github.com/Adriian21/muse-video-studio-framework
 
-## Arquitectura del Pipeline
+## Instalación rápida (recomendada)
 
-```
-Investigación (last30days / Social Media Research / Scrapling)
-        ↓
-Dirección (Cinematic Video Master + Motion Design Skill)
-        ↓
-Generación (Muse Video / otro modelo)
-        ↓
-Post-producción (Remotion + librosa + Concat)
-        ↓
-QA (Frame sampling del Cinematic Video Master)
-        ↓
-Entrega (vertical + copy)
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Adriian21/muse-video-studio-framework/main/setup-muse-framework.sh)
 ```
 
-### Prioridad recomendada (5 skills esenciales)
+O descargá y ejecutá el script localmente.
 
-1. **cinematic-video-master** — Dirección cinematográfica + QA por frames
-2. **last30days-skill** — Investigación de temas calientes
-3. **motion-design-skill** — Principios de animación (Disney 12)
-4. **Remotion skills** — Acabado profesional con código
-5. **librosa** — Detección de BPM para card points
+## Skills incluidos
 
-Repo creado y listo. El resto de skills se está subiendo por batches.
+### Core (del post original)
+| Skill | Repo | Descripción |
+|-------|------|-------------|
+| cinematic-video-master | tianlaiyinge/cinematic-video-master | Dirección cinematográfica + QA por frames |
+| motion-design-skill | LottieFiles/motion-design-skill | Disney 12 + motion principles |
+| nuwa-skill | alchaincyf/nuwa-skill | Destilación de pensamiento |
+| last30days-skill | mvanhorn/last30days-skill | Investigación multi-fuente |
+| social-media-research-skills | ScrapeCreators/social-media-research-skills | Investigación social |
+
+### Adicionales (encontrados)
+| Skill | Repo | Descripción |
+|-------|------|-------------|
+| universal-video-skills | svenkatreddy/universal-video-skills | Pack vendor-neutral |
+| cinematic-video-skill | mylxsw/cinematic-video-skill | Motion graphics con Remotion |
+| claude-motion-design | howseen-ai/claude-motion-design | Motion design en código puro |
+| cinewright | m4bwav/cinewright | Continuidad y film craft |
+| ai-film-skills | nigo-studio/ai-film-skills | Prompt + character consistency |
+
+## Modelos y esfuerzos recomendados
+
+| Tarea | Modelo | Esfuerzo |
+|-------|--------|----------|
+| Dirección cinematográfica | Claude Opus / Grok 4 | Alto |
+| Investigación (last30days) | Cualquiera con tools | Medio |
+| Motion design | Claude Sonnet / Grok | Medio |
+| Nuwa (destilación) | Claude Opus | Alto |
+| QA de frames | Claude Sonnet | Bajo-Medio |
+
+## Uso
+
+```
+启动人像大师
+```
