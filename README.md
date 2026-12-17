@@ -34,13 +34,30 @@ O descargá y ejecutá el script localmente.
 
 ## Modelos y esfuerzos recomendados
 
+Con tu cuenta de Claude (tokens) para máxima calidad:
+
 | Tarea | Modelo | Esfuerzo |
 |-------|--------|----------|
-| Dirección cinematográfica | Claude Opus / Grok 4 | Alto |
-| Investigación (last30days) | Cualquiera con tools | Medio |
-| Motion design | Claude Sonnet / Grok | Medio |
-| Nuwa (destilación) | Claude Opus | Alto |
-| QA de frames | Claude Sonnet | Bajo-Medio |
+| Dirección cinematográfica | Claude Opus 5.5 | Alto (`xhigh`) |
+| Investigación (last30days) | **DeepSeek V4.1 Flash Free** (OpenCode) | Máximo (`max`) |
+| Motion design | Claude Sonnet 5.5 | Medio-Alto (`high`) |
+| Nuwa (destilación) | Claude Opus 5.5 | Alto (`xhigh`) |
+| QA de frames | Claude Sonnet 5.5 | Bajo-Medio (`low`) |
+
+### Alternativas 100% gratis (OpenCode / OpenRouter)
+
+| Tarea | Modelo gratis | Esfuerzo |
+|-------|---------------|----------|
+| Dirección / Nuwa | GLM 5.3 Free — OpenRouter | Máximo (`max`) |
+| Investigación (last30days) | DeepSeek V4.1 Flash Free — OpenCode | Máximo (`max`) |
+| Motion design | DeepSeek V4.1 Flash Free — OpenCode | Máximo (`max`) |
+| QA de frames | Nemotron 3.5 Super VL Free — OpenCode | Bajo (`low`) |
+
+**IDs exactos:**
+- Claude: `openrouter/anthropic/claude-opus-5.5`, `openrouter/anthropic/claude-sonnet-5.5`, `openrouter/anthropic/claude-haiku-5.5`
+- Gratis: `opencode/deepseek-v4.1-flash-free`, `openrouter/z-ai/glm-5.3:free`, `opencode/nemotron-3.5-super-vl-free`
+
+Los gratis se listan con `opencode models` o desde `/models` en OpenCode. El esfuerzo se elige como variante del modelo (`low`, `high`, `max`, etc.).
 
 ## Uso
 
