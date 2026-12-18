@@ -37,3 +37,13 @@ social-media-research-skills	skills/trend-discovery	trend-discovery	paid	Requier
 @curated	construction-timelapse	construction-timelapse	optional	Skill curada: prompts, QA, slow-motion portable y tips de packaging viral (basada en thenecohub/construcao-viral)
 construcao-viral	skills/construcao-viral	construcao-viral	optional	Requiere app Claude Desktop + navegador interno + Google Flow; portugués; incluye CTA promocional
 construcao-viral	skills/construcao-viral-finalizar	construcao-viral-finalizar	optional	Segunda mitad del pipeline; usa kokoro-onnx y montar.py
+@curated	blender-headless	blender-headless	optional	Skill curada: scene.py bpy -> Blender headless -> PNG -> ffmpeg MP4; requiere Blender 4.2+
+blender-agent-skills	skills/blender-core	blender-core	optional	Runner headless run_in_blender.py; requiere hermanas blender-* instaladas
+blender-agent-skills	skills/blender-scene-setup	blender-scene-setup	optional	Auditoría de escena, unidades y rutas
+blender-agent-skills	skills/blender-camera-framing	blender-camera-framing	optional	Encuadre por cámara/objetos sin render
+blender-agent-skills	skills/blender-lighting-lookdev	blender-lighting-lookdev	optional	Luces de estudio, turntable y lookdev
+blender-agent-skills	skills/blender-rendering	blender-rendering	optional	Render batch, presets, regiones y secuencias
+blender-agent-skills	skills/blender-compositing	blender-compositing	optional	Composición y grade
+blender-agent-skills	skills/blender-video-editing	blender-video-editing	optional	VSE: secuencias, audio, títulos y crossfades
+blender-agent-skills	skills/blender-asset-qa	blender-asset-qa	optional	QA de mallas, UVs, normales y perfiles
+blender-agent-skills	skills/blender-export-pipelines	blender-export-pipelines	optional	Export por preset y verificación por reimportación

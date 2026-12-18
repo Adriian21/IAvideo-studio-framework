@@ -83,6 +83,16 @@ fi
 
 echo ""
 echo "=== Opcionales por skill ==="
+if command -v blender >/dev/null 2>&1; then
+  ok "blender $(blender --version 2>/dev/null | head -1 | awk '{print $2}') (skill blender-headless y grupo optional)"
+else
+  info "blender no está en PATH (opcional: skill blender-headless; instalá Blender 4.2+)"
+fi
+if command -v cargo >/dev/null 2>&1; then
+  ok "cargo $(cargo --version 2>/dev/null | awk '{print $2}') (ejemplo opcional examples/rust-vello-cpu)"
+else
+  info "cargo no está en PATH (solo para el ejemplo Rust vello_cpu)"
+fi
 if command -v node >/dev/null 2>&1; then
   node_ver="$(node --version 2>/dev/null)"
   node_major="${node_ver#v}"

@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.2.0 — 2026-12-17
+
+Integración de Blender headless y alternativa Rust 2D.
+
+### Added
+
+- `curated/blender-headless/`: skill curada con `scripts/blender_render.py` (scene.py bpy → `blender -b --factory-startup` → PNG → ffmpeg MP4, audio opcional), contrato de escena, QA, troubleshooting y prompt pack.
+- `examples/blender-first-video/`: escena 3D determinista (título MUSE + anillo + cámara + luces) y README; probada con Blender 5.0.1 (72 frames 640×360 @ 24 fps → MP4 H.264 en ~2 min).
+- `tests/test-blender.sh`: validaciones del wrapper, render corto real, mux AAC y fallo de escena sin render (SKIP sin Blender/ffmpeg; `REQUIRE_BLENDER=1` lo exige).
+- `EL4CTEO/blender-skills` (MIT) pinneado en `optional` (SHA `164b01d0`) con 9 skills headless: `blender-core`, `blender-scene-setup`, `blender-camera-framing`, `blender-lighting-lookdev`, `blender-rendering`, `blender-compositing`, `blender-video-editing`, `blender-asset-qa`, `blender-export-pipelines`.
+- `docs/blender-and-3d.md`: relevamiento de `rust-blender-mcp` (Apache-2.0, documentado), `mcp-for-blender` (GPL, GUI), `baku` (GPL, watchlist), `sculta` (GPL, props), `arjun988` y `mromidev` (patrones).
+- `docs/rust-renderers.md` y `examples/rust-vello-cpu/`: alternativa 2D CPU-only con `vello_cpu =0.5.0` (60 frames 640×360 en 0,24 s; 1080p 30 frames en 0,69 s); descartes de `nannou`, `motionily`, `raea` (FSL) y `video-rs`.
+- `scripts/doctor.sh`: chequeo informativo de `blender` y `cargo`.
+- CI: job `blender` que instala Blender/ffmpeg en Ubuntu y corre `tests/test-blender.sh`; chequeos de sintaxis de `blender_render.py` y `scene.py`.
+
+### Changed
+
+- Manifiesto: 10 repos, 48 skills (`core` 12, `optional` 23, `paid` 13).
+- `THIRD_PARTY_NOTICES.md`: aviso de subprocess GPL de Blender (código GPL-2.0-or-later, binarios oficiales GPL-3.0-or-later), `scene.py` bajo GPL-3.0-or-later y atribución MIT de EL4CTEO.
+- `README.md`, `docs/pipeline-0-usd.md`, `docs/skills-catalog.md` actualizados con el flujo 3D y la alternativa Rust.
+
 ## 2.1.0 — 2026-12-17
 
 Integración de `thenecohub/construcao-viral` (MIT).

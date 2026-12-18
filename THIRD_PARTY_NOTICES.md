@@ -19,6 +19,7 @@ su propia licencia y copyright.
 | last30days-skill | https://github.com/mvanhorn/last30days-skill | MIT | © 2026 Matt Van Horn | `736e2ea715d52645f14542f448980166d49d5a05` |
 | social-media-research-skills | https://github.com/ScrapeCreators/social-media-research-skills | MIT | © 2026 ScrapeCreators | `20905eda7cf7f77c806479e74f0cc7f98be41258` |
 | construcao-viral | https://github.com/thenecohub/construcao-viral | MIT | © 2026 TheNecoHub | `d6454c414503af6b2621079699e83085ded2e73a` |
+| blender-agent-skills | https://github.com/EL4CTEO/blender-skills | MIT | © 2026 EL4CTEO | `164b01d081a3a45920402b527c0dddb4b02a3b14` |
 
 `alchaincyf/nuwa-skill` (MIT, © 2026 Huashu) fue evaluado y excluido del
 framework; no se instala ni se distribuye.
@@ -38,6 +39,12 @@ en:
   frames inicio/fin, prompt de portada, receta ffmpeg `minterpolate` y tips de
   packaging viral. Ver `curated/construction-timelapse/` y
   `docs/construcao-viral.md`.
+- **Patrones de dirección 3D** para `curated/blender-headless/SKILL.md`
+  destilados de `EL4CTEO/blender-skills` (MIT, © 2026 EL4CTEO),
+  `arjun988/blender-skills` (MIT) y `mromidev/claude-blender-skills` (MIT).
+  El wrapper `curated/blender-headless/scripts/blender_render.py` y el
+  ejemplo `examples/blender-first-video/scene.py` son originales de este repo
+  (el ejemplo, por usar `bpy`, va bajo GPL-3.0-or-later).
 
 Todos conservan su licencia MIT; ver los avisos completos en sus repos.
 
@@ -49,3 +56,22 @@ Todos conservan su licencia MIT; ver los avisos completos en sus repos.
 - **Playwright** (Apache-2.0) y **Chromium** (BSD-style): usados por
   `motion-design-render/scripts/render.py`.
 - **ffmpeg**: depende del build (LGPL/GPL). Se usa como binario externo.
+
+## Software externo ejecutado por subprocess
+
+- **Blender** (https://www.blender.org/): Blender Foundation publica el código
+  fuente bajo GPL-2.0-or-later y los binarios oficiales bajo GPL-3.0-or-later
+  por sus dependencias. `blender-headless` no incluye ni redistribuye el
+  binario: lo busca en `PATH` o recibe su ruta con `--blender` y lo ejecuta
+  como proceso externo. El usuario debe instalar Blender por separado y
+  consultar la licencia de su distribución. El wrapper
+  `curated/blender-headless/scripts/blender_render.py` se comunica por
+  argumentos y archivos PNG, no importa `bpy` y conserva la licencia MIT del
+  repo.
+- **`examples/blender-first-video/scene.py`** importa `bpy` y se distribuye
+  bajo GPL-3.0-or-later (ver aviso SPDX en el archivo). Esa licencia aplica
+  solo a ese archivo, no al wrapper separado ni al resto del repo.
+- **`EL4CTEO/rust-blender-mcp`** (Apache-2.0, © 2026 EL4CTEO): solo
+  documentado en `docs/blender-and-3d.md`; no se copia ni se distribuye.
+- **Repos de skills MIT opcionales**: al instalarlos se conserva su `LICENSE`
+  upstream en el clon pinneado.

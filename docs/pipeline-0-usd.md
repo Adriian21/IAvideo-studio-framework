@@ -90,6 +90,37 @@ Usá música con licencia compatible (por ejemplo CC0) y revisá que el audio no
 - Composición dentro de `#stage` (el renderer captura ese elemento si existe).
 - Nada de assets de terceros sin licencia.
 
+## Paso 3b — Video 3D local con Blender (opcional, 0 USD)
+
+Si el video necesita profundidad real, instalá Blender 4.2+ y usá la skill
+curada `blender-headless` (grupo `optional`). Blender es GPL y no se
+distribuye en este repo; el wrapper lo invoca con `blender -b --factory-startup`.
+
+```bash
+# Ubuntu/Debian (paquete del sistema) o tarball de https://download.blender.org/release/
+sudo apt-get install -y blender
+bash scripts/install.sh --group optional
+
+python curated/blender-headless/scripts/blender_render.py \
+  examples/blender-first-video/scene.py \
+  --out /tmp/blender-first.mp4 --width 640 --height 360 --duration 3 --fps 24
+```
+
+Probado el 2026-12-17 con Blender 5.0.1: 72 frames PNG → MP4 H.264 640×360
+@ 24 fps, 3,0 s, ~216 KB en ~2 minutos de CPU (≈1,5 s/frame). Para draft:
+`--width 320 --height 180 --duration 1 --fps 12`. Si EEVEE no arranca sin
+GPU/OpenGL, el ejemplo acepta `MUSE_BLENDER_ENGINE=BLENDER_WORKBENCH`.
+
+Reglas: resoluciones pares, `frame_end = round(duration * fps)`, PNG
+`frame_####.png`, escena determinista y sin `bpy.ops` que dependan de la UI.
+QA con `ffprobe` + contact sheet (`ffmpeg -vf fps=1,scale=320:-1,tile=4x2`).
+
+Para video 2D sin navegador existe la alternativa Rust `vello_cpu` (ejemplo
+probado en `examples/rust-vello-cpu/`, 1080p × 30 frames en 0,69 s en CPU);
+requiere instalar el toolchain de Rust (~1 GB). Ver
+[docs/blender-and-3d.md](blender-and-3d.md) y
+[docs/rust-renderers.md](rust-renderers.md).
+
 ## Paso 4 — Si necesitás footage AI (opcional, no es $0)
 
 El pipeline 0 USD no genera video fotorrealista. Si tenés acceso a un modelo de video (por ejemplo vía una app web con plan gratuito o créditos), usá `video-prompt-craft`, `model-adapters` y `story-and-shots` para escribir prompts y planos; luego ensamblá los clips con `assembly-and-delivery` (`scripts/concat.py`) y verificá con `video-qa`.
@@ -113,4 +144,6 @@ Verificá siempre que el modelo tenga cuota gratuita real antes de asumir costo 
 | LLM de chat gratis (OpenCode/OpenRouter free) | $0 (con rate limits) |
 | Playwright + Chromium + ffmpeg | $0 (open source) |
 | Render local | $0 (solo CPU/tiempo) |
+| Blender (video 3D local, opcional) | $0 (paquete del sistema o tarball; solo CPU/tiempo) |
+| Rust + vello_cpu (2D opcional) | $0 (toolchain ~1 GB; solo CPU/tiempo) |
 | Generación AI de video/imagen | puede requerir créditos; no incluido |

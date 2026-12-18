@@ -4,7 +4,7 @@ Framework modular de skills para producción de video, con un camino **100% grat
 
 **Repo:** https://github.com/Adriian21/muse-video-studio-framework
 
-- Sin copias parciales ni stubs: este repo contiene un **manifiesto pinneado por SHA**, un **instalador real**, un **skill curado propio** (`motion-design-render`) y documentación.
+- Sin copias parciales ni stubs: este repo contiene un **manifiesto pinneado por SHA**, un **instalador real**, **skills curadas propias** (`motion-design-render`, `construction-timelapse`, `blender-headless`) y documentación.
 - Cada repo upstream se clona en un commit fijo y verificado (no se sigue `main` a ciegas).
 - Las skills se copian a la carpeta de tu agente (OpenCode o Claude Code) con marcador de propiedad para no pisar skills ajenas.
 
@@ -44,7 +44,7 @@ Para actualizar, volvé a correr el mismo comando: los repos se sincronizan al S
 | Grupo | Cantidad | Qué incluye |
 |-------|----------|-------------|
 | `core` (default) | 12 | `motion-design-render` (curado), `cinematic-video-master`, pack `universal-video-skills` (10 skills) |
-| `optional` | 13 | `cinewright` (6 skills core), `ui-motion-principles` (LottieFiles renombrada), `video-prompt-director`, `cinematic-video-remotion`, `last30days`, `construction-timelapse` (curada) y `construcao-viral` + `construcao-viral-finalizar` (upstream) |
+| `optional` | 23 | `cinewright` (6 skills core), `ui-motion-principles` (LottieFiles renombrada), `video-prompt-director`, `cinematic-video-remotion`, `last30days`, `construction-timelapse` (curada), `construcao-viral` + `construcao-viral-finalizar` (upstream), `blender-headless` (curada) y 9 skills `blender-*` de `EL4CTEO/blender-skills` |
 | `paid` | 13 | `social-media-research-skills` (requiere API key paga de ScrapeCreators) |
 
 Catálogo completo, SHAs, licencias y exclusiones en [docs/skills-catalog.md](docs/skills-catalog.md).
@@ -65,6 +65,20 @@ python curated/motion-design-render/scripts/render.py examples/first-video/film.
 ```
 
 Guía completa paso a paso (incluido cómo usar las skills de guion, prompts y QA sin pagar APIs): [docs/pipeline-0-usd.md](docs/pipeline-0-usd.md).
+
+## Video 3D local con Blender (0 USD, opcional)
+
+Si querés profundidad real (títulos 3D, turntables, logo reveals, loops), instalá Blender 4.2+ y usá la skill curada `blender-headless` (`--group optional`). Probado con Blender 5.0.1 en Linux:
+
+```bash
+sudo apt-get install -y blender   # o tarball oficial de download.blender.org/release/
+bash scripts/install.sh --group optional
+python curated/blender-headless/scripts/blender_render.py \
+  examples/blender-first-video/scene.py \
+  --out /tmp/blender-first.mp4 --width 640 --height 360 --duration 3 --fps 24
+```
+
+El wrapper ejecuta `blender -b --factory-startup` (sin GUI), renderiza frames PNG y los encodea con ffmpeg. El `scene.py` de ejemplo importa `bpy` y va bajo GPL-3.0-or-later; el wrapper es MIT y llama a Blender como proceso externo. Detalle, alternativas (`EL4CTEO/blender-skills`, `rust-blender-mcp`, `sculta`, `vello_cpu` para 2D en Rust) y límites honestos en [docs/blender-and-3d.md](docs/blender-and-3d.md) y [docs/rust-renderers.md](docs/rust-renderers.md).
 
 ## Modelos y esfuerzos
 
@@ -88,6 +102,8 @@ bash scripts/verify-models.sh
 - [docs/models.md](docs/models.md) — modelos, IDs y esfuerzos verificados
 - [docs/skills-catalog.md](docs/skills-catalog.md) — catálogo de skills, SHAs, licencias y avisos
 - [docs/construcao-viral.md](docs/construcao-viral.md) — análisis de `thenecohub/construcao-viral`: prompts, QA, slow-motion y tips virales que integramos
+- [docs/blender-and-3d.md](docs/blender-and-3d.md) — Blender headless, `EL4CTEO/blender-skills`, `rust-blender-mcp`, `sculta`, `baku` y límites
+- [docs/rust-renderers.md](docs/rust-renderers.md) — alternativas Rust headless (`vello_cpu`, `resvg`, descartes y por qué)
 - [docs/troubleshooting.md](docs/troubleshooting.md) — problemas comunes y soluciones
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — atribuciones MIT de los repos upstream
 - [CHANGELOG.md](CHANGELOG.md) — cambios del refactor
@@ -100,8 +116,9 @@ bash tests/test-install.sh     # offline, repos git locales
 bash tests/test-models.sh      # offline, opencode falso
 bash tests/test-slowmo.sh      # requiere ffmpeg/ffprobe
 RENDER_PYTHON=python3 REQUIRE_RENDER=1 bash tests/test-render.sh   # requiere playwright + ffmpeg
+REQUIRE_BLENDER=1 bash tests/test-blender.sh   # requiere blender 4.2+ y ffmpeg
 ```
 
 ## Licencia
 
-MIT. Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Las skills upstream mantienen sus propias licencias MIT; `cinematic-video-remotion` usa Remotion, con licencia comercial para empresas grandes.
+MIT. Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Las skills upstream mantienen sus propias licencias MIT; `cinematic-video-remotion` usa Remotion, con licencia comercial para empresas grandes. Blender es GPL y no se distribuye en este repo; `examples/blender-first-video/scene.py` (usa `bpy`) se distribuye bajo GPL-3.0-or-later.

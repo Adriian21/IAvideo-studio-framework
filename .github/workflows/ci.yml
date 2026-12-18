@@ -27,14 +27,18 @@ jobs:
           bash -n tests/test-models.sh
           bash -n tests/test-render.sh
           bash -n tests/test-slowmo.sh
+          bash -n tests/test-blender.sh
           python3 -m py_compile curated/motion-design-render/scripts/render.py
           python3 -m py_compile curated/construction-timelapse/scripts/slowmo.py
+          python3 -m py_compile curated/blender-headless/scripts/blender_render.py
+          python3 -m py_compile examples/blender-first-video/scene.py
       - name: Help flags
         run: |
           bash scripts/install.sh --help >/dev/null
           bash scripts/doctor.sh --help >/dev/null
           bash scripts/verify-models.sh --help >/dev/null
           bash scripts/check-manifest.sh --help >/dev/null
+          python3 curated/blender-headless/scripts/blender_render.py --help >/dev/null
 
   render:
     runs-on: ubuntu-latest
@@ -54,3 +58,15 @@ jobs:
           playwright install --with-deps chromium
       - name: End-to-end render test
         run: RENDER_PYTHON=python REQUIRE_RENDER=1 bash tests/test-render.sh
+
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg + Blender (best effort)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg blender
+      - name: Blender headless test
+        env:
+          # Workbench evita depender de OpenGL/GPU en el runner de CI.
+          MUSE_BLENDER_ENGINE: BLENDER_WORKBENCH
+        run: REQUIRE_BLENDER=1 bash tests/test-blender.sh
