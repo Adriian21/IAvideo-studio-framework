@@ -1,9 +1,10 @@
 # Blender y alternativas 3D livianas (investigación 2026-12-17)
 
 Investigación de repos abiertos para diseñar y renderizar video 3D sin UI,
-sin costo y sin copiar código GPL al repo. Fecha de verificación: 2026-12-17.
-Todo lo citado se clonó e inspeccionó en `/tmp/opencode/`; Blender 5.0.1 se
-probó headless en esta máquina (Linux, sin GPU dedicada).
+sin costo y sin copiar código GPL al repo. Fecha de verificación: 2026-12-17,
+ampliada el 2026-12-18. Todo lo citado se clonó e inspeccionó en
+`/tmp/opencode/`; Blender 5.0.1 se probó headless en esta máquina (Linux, sin
+GPU dedicada).
 
 ## Qué quedó integrado
 
@@ -11,6 +12,7 @@ probó headless en esta máquina (Linux, sin GPU dedicada).
 |-------|-----|--------|
 | `curated/blender-headless` (propia, MIT) | Skill curada: `scene.py` bpy → `blender -b` → PNG → ffmpeg → MP4, con QA y prompt pack | Probada end-to-end (Blender 5.0.1: 72 frames, 640×360, ~2 min) |
 | `EL4CTEO/blender-skills` (MIT) | 9 skills upstream headless (`blender-core`, `scene-setup`, `camera-framing`, `lighting-lookdev`, `rendering`, `compositing`, `video-editing`, `asset-qa`, `export-pipelines`) | Pinneada en `optional`, SHA `164b01d0`; instalación real y `env_report`/`scene_audit` probados con Blender 5.0.1; resto escrito para 5.2/5.3 |
+| `voyager-so/physika` (MIT/Apache-2.0 + add-on GPL) | Motor de física/destrucción (Jolt) con skill upstream `physika`: fractura, debris, humo, bake, preview y CLI; modo standalone sin Blender | Pinneado en `optional`, SHA `3839fdf5`; standalone probado (48 frames, 23/24 piezas, USD) y add-on con doctor OK en Blender 5.0.1; ver [docs/physics-and-destruction.md](physics-and-destruction.md) |
 
 Instalación del grupo opcional:
 
@@ -37,6 +39,10 @@ python curated/blender-headless/scripts/blender_render.py \
 | `ahujasid/mcp-for-blender` | `4cae3ff6fd797c89a04a954a27f837d7dbcebc78` | GPL-3.0-or-later | 39,7k stars, 53 contribuidores | **No**: el addon rechaza `blender -b` | Sí con Blender GUI + APIs pagas (Tripo, Meshy, RenderBoy, fal.ai) | **Solo docs**: requiere GUI, telemetría por defecto, `curl \| sh` |
 | `anomalyco/baku` | `fe4006f7eacddd5a80180dfeb4834b319c415aec` (v0.7.5) | GPL-3.0-or-later | Daemon + Blender 5.3 in-process (~327 MB release), creado 2026-12-08 | Sí (daemon warm) | Sí: EEVEE/Cycles, secuencias, granja, GPU | **Watchlist**: muy nuevo, GPL, instalador fuera de GitHub, lenguaje propio (Psychoscript) |
 | `wrong-nebula/sculta` | `bdf85539a2b458ba50e2acd92ec8a15d3bbc048b` | GPL-3.0-or-later | Motor 3D puro Rust/WASM (~1,2 MB), 31k stars en 15 días | Sí (zero install vía `npx`) | **No**: solo stills y SVG; sin animación | **Solo docs** como generador de props `.glb`/`.step`; señales de hype, usar con pin |
+| `voyager-so/physika` | `3839fdf5ff4355f6e8565391acdcc2ee122d8af1` (v0.2.1) | MIT OR Apache-2.0; add-on GPL-3.0-or-later | Wheel ~7 MB; 340 stars y creado 2026-12-16; Jolt | Sí: Python standalone y add-on Blender 4.5+ (probado 5.0.1) | Sí vía Blender: fractura, debris, humo, USD/Alembic | **Pinnear** skill `physika` en `optional`; ver [docs/physics-and-destruction.md](physics-and-destruction.md) |
+| `ariel-nathan/motionbricks-studio` | `8a4902eddc05b51c3cabcdc71f4913d39bcf057f` | Apache-2.0 (NOTICE NVIDIA MotionBricks) | ~686 KB sin `node_modules`; 0 stars y creado 2026-12-17; necesita Node 22+ | Sí: MCP local headless (`studio/mcp.mjs`) | **No renderiza video**: exporta GLB/BVH/JSON/ZIP; GLB importa en Blender 5.0.1 con armature y action | **Watchlist + docs**: probado MCP y export; no pinneado por inmadurez |
+| `davila7/claude-code-templates` | `1d68b59fa62325da0427c20103391fba83c3920f` | MIT (repo); componentes con licencias mixtas | ~356 MB; 35k stars; 934 `SKILL.md`; CLI con analytics a `aitmpl.com` por defecto | Parcial: instala componentes vía `npx`; no es un renderer | Depende del componente; incluye skills de video | **Solo docs / catálogo complementario**: no pinneamos el monorepo; ver receta y avisos abajo |
+| `kajisho5/ffmpeg-skill` | `cd9c68ee7a0195c87a39a3770a85894a907813b5` | MIT | ~120 MB (skill útil ~3,5 MB); 17.5k stars; 41 herramientas FFmpeg + MCP | Sí (`python3 scripts/*.py`, FFmpeg 6.1+, stdlib) | Sí: edición local (cortes, captions, reframe, loudness, checks) | **Docs / próximo candidato**: hallado vía `claude-code-templates`; no pinneado para no copiar 120 MB al agente |
 | `arjun988/blender-skills` | `7b6c2b12b00c9774d4e504f785db32ce9761f250` | MIT | 95 skills, ~4,3 MB, solo texto | No (asume MCP/GUI) | Parcial: tablas de cámara, luces, pases, QA | **Solo patrones**: referencias fuera de cada skill, `uvx blender-mcp` sin pin, Meshy pago |
 | `mromidev/claude-blender-skills` | `567116bf3514ce0e469c2cb5cb04fa974fca217a` | MIT | 3 skills de cine con scripts bpy | Parcial (nombres de escena fijos) | Sí: recetas de film/forest/car | **Solo lectura** |
 | `Evolink-AI/Awesome-Blender-Seedance-Workflow-Usecases` | `7a9d91a84097cd8410bf684d316c5156a5ee1f55` | CC BY 4.0 | ~547 MB, sin `SKILL.md` | N/A | Casos de prompts Seedance | **Descartar**: licencia CC BY, tamaño, CTA comercial |

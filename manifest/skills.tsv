@@ -47,3 +47,4 @@ blender-agent-skills	skills/blender-compositing	blender-compositing	optional	Com
 blender-agent-skills	skills/blender-video-editing	blender-video-editing	optional	VSE: secuencias, audio, títulos y crossfades
 blender-agent-skills	skills/blender-asset-qa	blender-asset-qa	optional	QA de mallas, UVs, normales y perfiles
 blender-agent-skills	skills/blender-export-pipelines	blender-export-pipelines	optional	Export por preset y verificación por reimportación
+physika	skills/physika	physika	optional	Skill upstream: fracture, debris, smoke, bake y preview; CLI uvx physika; modo standalone sin Blender
