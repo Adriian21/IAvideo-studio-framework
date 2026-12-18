@@ -26,6 +26,9 @@ jobs:
           bash -n tests/test-install.sh
           bash -n tests/test-models.sh
           bash -n tests/test-render.sh
+          bash -n tests/test-slowmo.sh
+          python3 -m py_compile curated/motion-design-render/scripts/render.py
+          python3 -m py_compile curated/construction-timelapse/scripts/slowmo.py
       - name: Help flags
         run: |
           bash scripts/install.sh --help >/dev/null
@@ -42,6 +45,8 @@ jobs:
           python-version: "3.12"
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Slow-motion script test
+        run: REQUIRE_SLOWMO=1 PYTHON_BIN=python bash tests/test-slowmo.sh
       - name: Install playwright + chromium
         run: |
           python -m pip install --upgrade pip

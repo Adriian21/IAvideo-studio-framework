@@ -13,6 +13,7 @@ Fuente de verdad: [`manifest/repos.tsv`](../manifest/repos.tsv) y [`manifest/ski
 | [m4bwav/cinewright](https://github.com/m4bwav/cinewright) | `0113660` | optional | MIT © Mark Rogers | gratis; python3, ffmpeg; Ollama local opcional | Se instalan solo las 6 skills del plugin core; `craft`/`dev` excluidos. El README dice “no network calls” pero `cine.py` puede llamar a Ollama local si se configura |
 | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | `d77a9fc` | optional | MIT © LottieFiles | gratis; solo texto | Renombrada a `ui-motion-principles`; animación de UI. Su README empuja un MCP con login/UTM |
 | [nigo-studio/ai-film-skills](https://github.com/nigo-studio/ai-film-skills) | `d975e61` | optional | MIT © NIGO Studio | gratis; solo texto (Seedance pago aparte) | Se instala solo `video-prompt-director`; `character-consistency` se omite por colisión |
+| [thenecohub/construcao-viral](https://github.com/thenecohub/construcao-viral) | `d6454c4` | optional | MIT © 2026 TheNecoHub | imágenes gratis; 4 clips consumen créditos de Google Flow; Claude Desktop + navegador interno; Python/Kokoro | Timelapse de construcción 9:16 en portugués con CTA promocional; probar con modo teste. Ver [docs/construcao-viral.md](construcao-viral.md) |
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | `736e2ea` | optional | MIT © Matt Van Horn | gratis con claves para la mayoría de fuentes; Python ≥3.12; ~46 MB | Opt-in. Lee cookies de X con consentimiento, puede autoinstalar `npx`/`brew`, su hook escribe en `~/Documents` |
 | [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | `20905ed` | paid | MIT © ScrapeCreators | **pago**: `SCRAPECREATORS_API_KEY` con créditos + red | No se instala salvo `--group paid`/`all` o `--only` |
 
@@ -21,6 +22,7 @@ Fuente de verdad: [`manifest/repos.tsv`](../manifest/repos.tsv) y [`manifest/ski
 | Skill | Grupo | Descripción |
 |-------|-------|-------------|
 | `motion-design-render` | core | Pipeline local 0 USD: HTML determinista con `window.seek(t)`, captura con Playwright/Chromium, encode con ffmpeg, probes y mux de audio. Incluye `scripts/render.py`. Derivada de `claude-motion-design` (MIT) y principios de `motion-design-skill` (MIT). |
+| `construction-timelapse` | optional | Timelapse de construcción viral a partir de una foto 9:16: prompts de etapas en orden inverso, QA de continuidad/luz, prompts de clips con frames inicio/fin, portada, `scripts/slowmo.py` portable y tips de packaging (hook, subtítulos, CTA, loudness, disclosure). Adaptada de `thenecohub/construcao-viral` (MIT). |
 
 ### Por qué `claude-motion-design` no se instala directo
 
@@ -31,6 +33,18 @@ El `SKILL.md` upstream trae buen contenido (señales deterministas, springs, QA)
 - Referencias a archivos que no vienen en el repo.
 
 Por eso se reescribió un skill limpio y portable (`motion-design-render`) que conserva lo valioso y elimina rutas, credenciales y dependencias frágiles.
+
+### Sobre `thenecohub/construcao-viral`
+
+El upstream es MIT y trae un pipeline muy completo, pero está atado al app de
+Claude Desktop (navegador interno, herramientas `device_*`, `SendUserFile`),
+al portugués fijo, a Google Flow y a un CTA promocional propio. Se sumó:
+
+- la skill curada `construction-timelapse` (agnóstica de modelo/idioma, con los
+  prompts, QA, `slowmo.py` y tips de packaging);
+- el repo upstream pinneado como `optional` para quien use Claude Desktop + Flow.
+
+Análisis y detalles en [docs/construcao-viral.md](construcao-viral.md).
 
 ## Skills instaladas por grupo
 
@@ -49,13 +63,15 @@ Por eso se reescribió un skill limpio y portable (`motion-design-render`) que c
 - `video-prompt-craft` — gramática de prompts y negativos
 - `video-qa` — QA por frames; `contact_sheet.py`, `identity_score.py`
 
-### optional (10)
+### optional (13)
 
 - `cinewright`, `cinewright-analyze`, `cinewright-continuity`, `cinewright-genvideo`, `cinewright-qc`, `cinewright-shots`
 - `ui-motion-principles` — LottieFiles `motion-design`, renombrada
 - `video-prompt-director` — de `ai-film-skills`
 - `cinematic-video-remotion` — pipeline Remotion
 - `last30days` — investigación social/multi-fuente opt-in
+- `construction-timelapse` — curada; prompts, QA, slow-motion y tips de video viral
+- `construcao-viral`, `construcao-viral-finalizar` — upstream de TheNecoHub; requieren app Claude Desktop con navegador interno y cuenta de Google Flow; incluyen CTA promocional
 
 ### paid (13)
 

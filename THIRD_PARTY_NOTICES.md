@@ -18,6 +18,7 @@ su propia licencia y copyright.
 | ai-film-skills | https://github.com/nigo-studio/ai-film-skills | MIT | © 2026 NIGO Studio | `d975e617e46377673dc7161a9acda2834854e7c6` |
 | last30days-skill | https://github.com/mvanhorn/last30days-skill | MIT | © 2026 Matt Van Horn | `736e2ea715d52645f14542f448980166d49d5a05` |
 | social-media-research-skills | https://github.com/ScrapeCreators/social-media-research-skills | MIT | © 2026 ScrapeCreators | `20905eda7cf7f77c806479e74f0cc7f98be41258` |
+| construcao-viral | https://github.com/thenecohub/construcao-viral | MIT | © 2026 TheNecoHub | `d6454c414503af6b2621079699e83085ded2e73a` |
 
 `alchaincyf/nuwa-skill` (MIT, © 2026 Huashu) fue evaluado y excluido del
 framework; no se instala ni se distribuye.
@@ -32,8 +33,13 @@ en:
   determinista y QA con probes.
 - **motion-design-skill** (MIT, © 2025 LottieFiles): principios de animación y
   easing.
+- **construcao-viral** (MIT, © 2026 TheNecoHub): prompt de etapas de
+  construcción en orden inverso, QA de imágenes, prompt de clips con
+  frames inicio/fin, prompt de portada, receta ffmpeg `minterpolate` y tips de
+  packaging viral. Ver `curated/construction-timelapse/` y
+  `docs/construcao-viral.md`.
 
-Ambos conservan su licencia MIT; ver los avisos completos en sus repos.
+Todos conservan su licencia MIT; ver los avisos completos en sus repos.
 
 ## Licencias adicionales de dependencias
 

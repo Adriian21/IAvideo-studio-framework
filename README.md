@@ -44,7 +44,7 @@ Para actualizar, volvé a correr el mismo comando: los repos se sincronizan al S
 | Grupo | Cantidad | Qué incluye |
 |-------|----------|-------------|
 | `core` (default) | 12 | `motion-design-render` (curado), `cinematic-video-master`, pack `universal-video-skills` (10 skills) |
-| `optional` | 10 | `cinewright` (6 skills core), `ui-motion-principles` (LottieFiles renombrada), `video-prompt-director`, `cinematic-video-remotion`, `last30days` |
+| `optional` | 13 | `cinewright` (6 skills core), `ui-motion-principles` (LottieFiles renombrada), `video-prompt-director`, `cinematic-video-remotion`, `last30days`, `construction-timelapse` (curada) y `construcao-viral` + `construcao-viral-finalizar` (upstream) |
 | `paid` | 13 | `social-media-research-skills` (requiere API key paga de ScrapeCreators) |
 
 Catálogo completo, SHAs, licencias y exclusiones en [docs/skills-catalog.md](docs/skills-catalog.md).
@@ -87,6 +87,7 @@ bash scripts/verify-models.sh
 - [docs/pipeline-0-usd.md](docs/pipeline-0-usd.md) — flujo completo gratis con render local probado
 - [docs/models.md](docs/models.md) — modelos, IDs y esfuerzos verificados
 - [docs/skills-catalog.md](docs/skills-catalog.md) — catálogo de skills, SHAs, licencias y avisos
+- [docs/construcao-viral.md](docs/construcao-viral.md) — análisis de `thenecohub/construcao-viral`: prompts, QA, slow-motion y tips virales que integramos
 - [docs/troubleshooting.md](docs/troubleshooting.md) — problemas comunes y soluciones
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — atribuciones MIT de los repos upstream
 - [CHANGELOG.md](CHANGELOG.md) — cambios del refactor
@@ -97,6 +98,7 @@ bash scripts/verify-models.sh
 bash scripts/check-manifest.sh
 bash tests/test-install.sh     # offline, repos git locales
 bash tests/test-models.sh      # offline, opencode falso
+bash tests/test-slowmo.sh      # requiere ffmpeg/ffprobe
 RENDER_PYTHON=python3 REQUIRE_RENDER=1 bash tests/test-render.sh   # requiere playwright + ffmpeg
 ```
 

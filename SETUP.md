@@ -46,7 +46,7 @@ Con `--agent none` las skills quedan solo en `<dir>/installed` (útil para inspe
 
 ```bash
 bash scripts/install.sh --agent opencode                  # core (default): 12 skills gratis
-bash scripts/install.sh --agent opencode --group optional # suma las 10 opcionales
+bash scripts/install.sh --agent opencode --group optional # suma las 13 opcionales
 bash scripts/install.sh --agent opencode --group all      # incluye las 13 pagas (requieren API key)
 bash scripts/install.sh --agent opencode --only motion-design-render
 ```

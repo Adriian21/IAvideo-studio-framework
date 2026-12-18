@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0 — 2026-12-17
+
+Integración de `thenecohub/construcao-viral` (MIT).
+
+### Added
+
+- `curated/construction-timelapse/`: skill curada, agnóstica de modelo e idioma, con prompts reutilizables (imágenes de etapas en orden inverso, QA de escenario/luz/continuidad/operarios, clips con frames inicio/fin, portada), tips de packaging viral (hook, subtítulos, CTA, zoom, loudness, pacing, guion, disclosure) y troubleshooting.
+- `curated/construction-timelapse/scripts/slowmo.py`: desaceleración portable con `ffprobe` + ffmpeg `minterpolate`, escalado opcional y salida atómica.
+- `docs/construcao-viral.md`: análisis del repo, qué se integró, qué se excluyó y por qué.
+- `thenecohub/construcao-viral` pinneado (`d6454c4`) en `manifest/repos.tsv` como `optional`, con las skills upstream `construcao-viral` y `construcao-viral-finalizar`.
+- `tests/test-slowmo.sh`: 12 asserts con video sintético (escala, sin escala, errores).
+- CI: chequeo de sintaxis de `slowmo.py` y ejecución de `test-slowmo.sh`.
+
+### Changed
+
+- Manifiesto: 9 repos, 38 skills (`core` 12, `optional` 13, `paid` 13).
+- `THIRD_PARTY_NOTICES.md`, `docs/skills-catalog.md`, `README.md`, `SETUP.md` actualizados con la nueva skill, repo y atribución MIT.
+
 ## 2.0.0 — 2026-12-17
 
 Refactor P0+P1: repo honesto, instalador real y pipeline 0 USD probado.

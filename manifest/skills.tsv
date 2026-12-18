@@ -34,3 +34,6 @@ social-media-research-skills	skills/scrapecreators-api	scrapecreators-api	paid	R
 social-media-research-skills	skills/social-listening-brief	social-listening-brief	paid	Requiere SCRAPECREATORS_API_KEY paga
 social-media-research-skills	skills/transcript-intelligence	transcript-intelligence	paid	Requiere SCRAPECREATORS_API_KEY paga
 social-media-research-skills	skills/trend-discovery	trend-discovery	paid	Requiere SCRAPECREATORS_API_KEY paga
+@curated	construction-timelapse	construction-timelapse	optional	Skill curada: prompts, QA, slow-motion portable y tips de packaging viral (basada en thenecohub/construcao-viral)
+construcao-viral	skills/construcao-viral	construcao-viral	optional	Requiere app Claude Desktop + navegador interno + Google Flow; portugués; incluye CTA promocional
+construcao-viral	skills/construcao-viral-finalizar	construcao-viral-finalizar	optional	Segunda mitad del pipeline; usa kokoro-onnx y montar.py

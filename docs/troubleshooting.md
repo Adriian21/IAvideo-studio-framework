@@ -67,6 +67,24 @@ El HTML debe definir `window.seek = (t) => { ... }` y `window.DURATION`. Ver el 
 ### Frames o MP4 con dimensiones raras
 El encode fuerza dimensiones pares (`scale=trunc(iw/2)*2:trunc(ih/2)*2`) porque yuv420p lo requiere.
 
+## Slow-motion (`slowmo.py` de `construction-timelapse`)
+
+### `la entrada ya dura X s (>= objetivo)`
+El video ya dura lo pedido o más; el script no acelera ni recorta. Verificá la
+duración con `ffprobe` o pasá `--target` mayor.
+
+### `minterpolate` tarda mucho
+Es normal: la interpolación por movimiento es pesada (minutos por clip en
+CPU). Dejá que termine; no lo reemplaces por `blend` salvo que aceptes
+ghosting. Podés correr varios clips en paralelo.
+
+### El resultado dura un poco menos que `--target` (~0.1-0.4 s)
+Comportamiento esperado de `minterpolate` con `setpts`: un clip de 8 s a 15 s
+sale ~14.8 s, suficiente para un corte de 4 clips + cierre de >60 s.
+
+### Efecto “cera” al desacelerar
+Generá los clips de 10 s en vez de 8 s para bajar el factor a ~1.5x.
+
 ## Modelos
 
 ### `verify-models.sh` marca `[MISSING]`
