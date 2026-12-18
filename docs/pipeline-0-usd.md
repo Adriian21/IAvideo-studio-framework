@@ -35,8 +35,8 @@ bash scripts/doctor.sh
 ## Paso 1 — Instalar el grupo core
 
 ```bash
-git clone https://github.com/Adriian21/muse-video-studio-framework.git
-cd muse-video-studio-framework
+git clone https://github.com/Adriian21/IAvideo-studio-framework.git
+cd IAvideo-studio-framework
 bash scripts/install.sh --agent opencode     # o --agent claude / --agent none
 ```
 

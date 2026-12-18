@@ -2,7 +2,7 @@
 
 Framework modular de skills para producción de video, con un camino **100% gratis y local** para crear tu primer video sin gastar un centavo: HTML determinista → Playwright/Chromium → ffmpeg.
 
-**Repo:** https://github.com/Adriian21/muse-video-studio-framework
+**Repo:** https://github.com/Adriian21/IAvideo-studio-framework
 
 - Sin copias parciales ni stubs: este repo contiene un **manifiesto pinneado por SHA**, un **instalador real**, **skills curadas propias** (`motion-design-render`, `construction-timelapse`, `blender-headless`) y documentación.
 - Cada repo upstream se clona en un commit fijo y verificado (no se sigue `main` a ciegas).
@@ -13,8 +13,8 @@ Framework modular de skills para producción de video, con un camino **100% grat
 No uses `curl | bash`. Cloná o descargá el repo, revisalo y ejecutalo localmente:
 
 ```bash
-git clone https://github.com/Adriian21/muse-video-studio-framework.git
-cd muse-video-studio-framework
+git clone https://github.com/Adriian21/IAvideo-studio-framework.git
+cd IAvideo-studio-framework
 bash scripts/doctor.sh          # opcional: chequea dependencias
 bash scripts/install.sh --dry-run
 bash scripts/install.sh --agent opencode   # o: --agent claude | --agent none

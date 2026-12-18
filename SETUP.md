@@ -18,8 +18,8 @@ bash scripts/doctor.sh
 ## 2. Instalar
 
 ```bash
-git clone https://github.com/Adriian21/muse-video-studio-framework.git
-cd muse-video-studio-framework
+git clone https://github.com/Adriian21/IAvideo-studio-framework.git
+cd IAvideo-studio-framework
 bash scripts/install.sh --dry-run
 bash scripts/install.sh --agent opencode
 ```
