@@ -71,6 +71,13 @@ Todos conservan su licencia MIT; ver los avisos completos en sus repos.
 - **`examples/blender-first-video/scene.py`** importa `bpy` y se distribuye
   bajo GPL-3.0-or-later (ver aviso SPDX en el archivo). Esa licencia aplica
   solo a ese archivo, no al wrapper separado ni al resto del repo.
+- **Baku** (https://github.com/anomalyco/baku): GPL-3.0-or-later; enlaza
+  Blender 5.3 in-process, por lo que todo su código es GPL. Es un binario
+  externo (release firmado con ed25519 + SHA256) que se instala con su
+  `install.sh` en `~/.local/share/baku` y se invoca como `ba` (proceso
+  externo). Este repo **no** vendoriza ni redistribuye el binario ni su skill
+  GPL: la skill empaquetada se enlaza (symlink) en la carpeta de skills del
+  agente. Ver `docs/blender-and-3d.md` y `tests/test-baku.sh`.
 - **`EL4CTEO/rust-blender-mcp`** (Apache-2.0, © 2026 EL4CTEO): solo
   documentado en `docs/blender-and-3d.md`; no se copia ni se distribuye.
 - **Repos de skills MIT opcionales**: al instalarlos se conserva su `LICENSE`

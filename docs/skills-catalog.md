@@ -57,11 +57,18 @@ Se evaluaron Blender headless, MCPs de Blender y motores 3D en Rust. Quedó:
 - El upstream `EL4CTEO/blender-skills` (MIT, 9 skills headless) como
   `optional`; sus herramientas se descubren como hermanas `blender-*`, por eso
   se instalan juntas y sin renombrar.
+- `voyager-so/physika` (MIT/Apache-2.0 + add-on GPL) como `optional`: física y
+  destrucción (fractura, debris, humo) con skill upstream `physika`, modo
+  standalone sin Blender y export a USD. Ver [docs/physics-and-destruction.md](physics-and-destruction.md).
+- `anomalyco/baku` (GPL-3.0-or-later) **instalado como binario externo** (no
+  vendorizado): daemon headless con Blender 5.3 in-process, CLI `ba` y skill GPL
+  enlazada a la carpeta del agente. Release firmado (ed25519 + SHA256) v0.7.5;
+  test `tests/test-baku.sh`. Ver [docs/blender-and-3d.md](blender-and-3d.md) #5.
 - Documentados como opciones no instaladas: `EL4CTEO/rust-blender-mcp`
   (Apache-2.0, MCP headless en Rust, proyecto joven), `arjun988/blender-skills`
-  (solo patrones; requiere MCP/GUI), `anomalyco/baku` (GPL, ~327 MB, muy
-  nuevo), `wrong-nebula/sculta` (GPL, solo props/stills sin video) y
-  `ahujasid/mcp-for-blender` (GPL, solo Blender GUI, telemetría por defecto).
+  (solo patrones; requiere MCP/GUI), `wrong-nebula/sculta` (GPL, solo props/stills
+  sin video) y `ahujasid/mcp-for-blender` (GPL, solo Blender GUI, telemetría por
+  defecto).
 
 Detalle, SHAs y límites en [docs/blender-and-3d.md](blender-and-3d.md).
 

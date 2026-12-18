@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.3.0 — 2026-12-18
+
+Física/destrucción con Physika, instalación de Baku y evaluación de repos 3D y de prompts.
+
+### Added
+
+- `voyager-so/physika` (MIT/Apache-2.0 + add-on GPL-3.0-or-later) pinneado en `optional` (SHA `3839fdf5`): skill upstream `physika` (fracture, debris, smoke, bake, preview y CLI `uvx physika`), modo standalone sin Blender y export a USD.
+- `examples/physika-standalone/`: pared fracturada → `.vsim` + `.usdc` (probado: 48 frames en ~0,6 s, 23/24 piezas rotas, USD ~103 KB).
+- `tests/test-physika.sh`: instala `physika[usd]==0.2.1` con `uv`, corre el ejemplo y valida take + USD (SKIP sin `uv`; 9 asserts, verde).
+- `docs/physics-and-destruction.md`: relevamiento de Physika, instalación (standalone + add-on con `doctor` OK en Blender 5.0.1), límites y licencias.
+- **Baku 0.7.5 instalado** (GPL-3.0-or-later, binario externo, no vendorizado): daemon headless con Blender 5.3 in-process, CLI `ba` + MCP y edición en Psychoscript. Instalado desde el release de GitHub con `install.sh` firmado (ed25519 OpenSSL 3 + SHA256 verificados); Workbench 640×360 probado en CPU/GL software (sin GPU); skill GPL enlazada (symlink) a la carpeta del agente.
+- `tests/test-baku.sh`: versión, status, sesión, script Psychoscript, render Workbench (PNG no en blanco) y shutdown (SKIP sin `ba`; 9 asserts, verde; no se agrega a CI por el binario de ~342 MB).
+- `docs/video-prompt-guides.md`: guía de prompts HappyWan (Alibaba Cloud Model Studio) — fórmulas básica/avanzada, referencias `@Image/@Video/@Audio`, storyboards/timestamps, negativos y portabilidad a `video-prompt-craft`/`video-prompt-director`.
+
+### Changed
+
+- `docs/blender-and-3d.md`: Baku pasa de watchlist a **instalado**; se suman filas evaluadas de `ariel-nathan/motionbricks-studio` (watchlist), `davila7/claude-code-templates` (catálogo complementario, no pinneado) y `kajisho5/ffmpeg-skill` (próximo candidato); Physika integrado.
+- `docs/skills-catalog.md`, `README.md`, `THIRD_PARTY_NOTICES.md`: reflejan Physika, Baku instalado (binario GPL) y los docs nuevos.
+- Manifiesto: 11 repos, 49 skills (`core` 12, `optional` 24, `paid` 13).
+
 ## 2.2.0 — 2026-12-17
 
 Integración de Blender headless y alternativa Rust 2D.

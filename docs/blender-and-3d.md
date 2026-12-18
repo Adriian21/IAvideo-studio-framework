@@ -37,7 +37,7 @@ python curated/blender-headless/scripts/blender_render.py \
 | `EL4CTEO/blender-skills` | `164b01d081a3a45920402b527c0dddb4b02a3b14` | MIT | 28 skills, ~26 MB repo (skills 1,6 MB), actualizado 2026-12-16 | Sí (`run_in_blender.py --tool`) | Sí: render batch, turntable, VSE, QA | **Pinnear** 9 skills `optional` |
 | `EL4CTEO/rust-blender-mcp` | `96989a480a7423ba25dffed77ba09716590b7e31` (v0.5.7) | Apache-2.0 | 4 crates Rust + bridge PyO3; ~6 MB; creado 2026-12-03 | Sí: lanza `blender --background` | Sí: stage/animate/render still o animación/pases | **Documentar** como opción joven; binario npm/cargo con release v0.5.7 y `SHA256SUMS` |
 | `ahujasid/mcp-for-blender` | `4cae3ff6fd797c89a04a954a27f837d7dbcebc78` | GPL-3.0-or-later | 39,7k stars, 53 contribuidores | **No**: el addon rechaza `blender -b` | Sí con Blender GUI + APIs pagas (Tripo, Meshy, RenderBoy, fal.ai) | **Solo docs**: requiere GUI, telemetría por defecto, `curl \| sh` |
-| `anomalyco/baku` | `fe4006f7eacddd5a80180dfeb4834b319c415aec` (v0.7.5) | GPL-3.0-or-later | Daemon + Blender 5.3 in-process (~327 MB release), creado 2026-12-08 | Sí (daemon warm) | Sí: EEVEE/Cycles, secuencias, granja, GPU | **Watchlist**: muy nuevo, GPL, instalador fuera de GitHub, lenguaje propio (Psychoscript) |
+| `anomalyco/baku` | release `v0.7.5` (2026-12-18) | GPL-3.0-or-later | Daemon + Blender 5.3 in-process; binario ~342 MB (tar.zst), ~999 MB desplegado; creado 2026-12-08 | Sí (daemon warm, headless) | Sí: EEVEE/Cycles/Workbench, secuencias, `ba edit` (MP4), granja GPU | **Instalado** (binario externo, no vendorizado): firma ed25519 + SHA256 verificados; Workbench CPU/GL software probado; skill enlazada al agente. Ver sección 5 |
 | `wrong-nebula/sculta` | `bdf85539a2b458ba50e2acd92ec8a15d3bbc048b` | GPL-3.0-or-later | Motor 3D puro Rust/WASM (~1,2 MB), 31k stars en 15 días | Sí (zero install vía `npx`) | **No**: solo stills y SVG; sin animación | **Solo docs** como generador de props `.glb`/`.step`; señales de hype, usar con pin |
 | `voyager-so/physika` | `3839fdf5ff4355f6e8565391acdcc2ee122d8af1` (v0.2.1) | MIT OR Apache-2.0; add-on GPL-3.0-or-later | Wheel ~7 MB; 340 stars y creado 2026-12-16; Jolt | Sí: Python standalone y add-on Blender 4.5+ (probado 5.0.1) | Sí vía Blender: fractura, debris, humo, USD/Alembic | **Pinnear** skill `physika` en `optional`; ver [docs/physics-and-destruction.md](physics-and-destruction.md) |
 | `ariel-nathan/motionbricks-studio` | `8a4902eddc05b51c3cabcdc71f4913d39bcf057f` | Apache-2.0 (NOTICE NVIDIA MotionBricks) | ~686 KB sin `node_modules`; 0 stars y creado 2026-12-17; necesita Node 22+ | Sí: MCP local headless (`studio/mcp.mjs`) | **No renderiza video**: exporta GLB/BVH/JSON/ZIP; GLB importa en Blender 5.0.1 con armature y action | **Watchlist + docs**: probado MCP y export; no pinneado por inmadurez |
@@ -126,11 +126,34 @@ para generar props `.glb`/`.step` e importarlos en Blender. Los stars y
 benchmarks del repo crecieron de forma sospechosa en dos semanas; tratarlo
 como herramienta auxiliar, no como base del pipeline.
 
-### 5. `baku` y `mcp-for-blender` (no instalar hoy)
+### 5. `baku` (instalado, binario externo) y `mcp-for-blender`
 
-- **baku**: propuesta potente (Blender 5.3 in-process, workers GPU, granja de
-  render), pero GPL-3.0+, release de ~327 MB desde un dominio propio
-  (`anoma.ly`), 10 días de vida y lenguaje cerrado. Reevaluar en unos meses.
+- **baku** (instalado el 2026-12-18, versión 0.7.5): daemon headless con
+  Blender 5.3 in-process, CLI `ba` + MCP y edición de escena en *Psychoscript*
+  (JavaScript estilo `bpy`, sin Python). Se instaló **desde el release de
+  GitHub** `v0.7.5` (no desde el servicio `anoma.ly`) con el `install.sh`
+  oficial, que verifica **firma ed25519** (OpenSSL 3) **y SHA256** antes de
+  escribir nada:
+
+  ```bash
+  # instalar (revisa el install.sh antes; este repo no lo ejecuta a ciegas)
+  gh release download -R anomalyco/baku -p install.sh -p SHA256SUMS -p SHA256SUMS.sig
+  BAKU_INSTALL_VERSION=0.7.5 sh install.sh
+  # deja el binario en ~/.local/share/baku y el link ~/.local/bin/ba
+  ```
+
+  Verificado en esta máquina (Linux, sin GPU dedicada): `ba --version`,
+  `ba status`, `session.reset`, un `script` Psychoscript que agrega un cubo,
+  `render.frame` en preset `workbench` (contexto GL software/llvmpipe) a
+  640×360 → PNG válido no en blanco, y `session.shutdown` limpio. La skill
+  empaquetada (`current/skills/baku`, GPL) se enlazó a
+  `~/.config/opencode/skills/baku`; **no** se copia al repo (es GPL, como
+  Blender). Límites honestos: binario grande (~999 MB), proyecto muy nuevo
+  (dic 2026), lenguaje propio (Psychoscript, no Python), y el render GPU
+  (Cycles CUDA/OptiX, EEVEE Vulkan) necesita NVIDIA/Metal — sin GPU, usa
+  Workbench o Cycles CPU. El preset `workbench` renderiza 320×180 por defecto;
+  pasa `width`/`height` para resolución completa. Test reproducible:
+  `tests/test-baku.sh` (se saltea si no está `ba`).
 - **mcp-for-blender**: el addon se niega a correr en `blender -b`; es para
   Blender GUI, GPL y con telemetría activada por defecto. Solo se enlaza como
   alternativa para usuarios con interfaz.
@@ -143,12 +166,23 @@ como herramienta auxiliar, no como base del pipeline.
 - `tests/test-blender.sh`: validaciones del wrapper, render corto 160×90 + mux
   de audio y fallo de escena sin render (se saltea si no hay Blender/ffmpeg;
   en CI se instala Blender).
+- `tests/test-physika.sh`: instala `physika[usd]==0.2.1` con `uv`, corre el
+  ejemplo standalone y valida take `.vsim` + USD `.usdc` (se saltea sin `uv`).
+- **baku 0.7.5**: instalado desde el release de GitHub con `install.sh`
+  (firma ed25519 OpenSSL 3 + SHA256 verificados); `ba --version`, `ba status`,
+  `session.reset`, `script` (cubo), `render.frame` workbench 640×360 (PNG no
+  en blanco) y `session.shutdown`. Test: `tests/test-baku.sh` (se saltea sin
+  `ba`; no se agrega a CI por el binario de ~342 MB).
 - Clones de los repos listados verificados por `git rev-parse HEAD` y `LICENSE`.
 
 ## Avisos de licencia
 
 - **Blender**: GPL-2.0-or-later. No se distribuye en este repo; se instala por
   separado y se invoca como proceso externo. Ver `THIRD_PARTY_NOTICES.md`.
+- **baku**: GPL-3.0-or-later (enlaza Blender 5.3 in-process). Es un binario
+  externo instalado desde su release firmado; **no** se vendoriza ni se copia la
+  skill GPL al repo. Se invoca como `ba` (proceso externo) y la skill se enlaza
+  en la carpeta del agente. Ver `THIRD_PARTY_NOTICES.md`.
 - **EL4CTEO/blender-skills**: MIT, © 2026 EL4CTEO; se clona en SHA pinneado y
   se copian carpetas de skills, sin modificar.
 - **EL4CTEO/rust-blender-mcp**: Apache-2.0, © 2026 EL4CTEO; solo se documenta

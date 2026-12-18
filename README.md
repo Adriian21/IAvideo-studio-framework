@@ -78,7 +78,7 @@ python curated/blender-headless/scripts/blender_render.py \
   --out /tmp/blender-first.mp4 --width 640 --height 360 --duration 3 --fps 24
 ```
 
-El wrapper ejecuta `blender -b --factory-startup` (sin GUI), renderiza frames PNG y los encodea con ffmpeg. El `scene.py` de ejemplo importa `bpy` y va bajo GPL-3.0-or-later; el wrapper es MIT y llama a Blender como proceso externo. Detalle, alternativas (`EL4CTEO/blender-skills`, `rust-blender-mcp`, `sculta`, `vello_cpu` para 2D en Rust) y límites honestos en [docs/blender-and-3d.md](docs/blender-and-3d.md) y [docs/rust-renderers.md](docs/rust-renderers.md).
+El wrapper ejecuta `blender -b --factory-startup` (sin GUI), renderiza frames PNG y los encodea con ffmpeg. El `scene.py` de ejemplo importa `bpy` y va bajo GPL-3.0-or-later; el wrapper es MIT y llama a Blender como proceso externo. Para física y destrucción (fractura, debris, humo) está `physika` (skill `optional`, standalone sin Blender + add-on GPL, export USD) en [docs/physics-and-destruction.md](docs/physics-and-destruction.md). Detalle, alternativas (`EL4CTEO/blender-skills`, `baku` instalado como binario externo GPL, `rust-blender-mcp`, `sculta`, `vello_cpu` para 2D en Rust) y límites honestos en [docs/blender-and-3d.md](docs/blender-and-3d.md) y [docs/rust-renderers.md](docs/rust-renderers.md).
 
 ## Modelos y esfuerzos
 
@@ -102,7 +102,9 @@ bash scripts/verify-models.sh
 - [docs/models.md](docs/models.md) — modelos, IDs y esfuerzos verificados
 - [docs/skills-catalog.md](docs/skills-catalog.md) — catálogo de skills, SHAs, licencias y avisos
 - [docs/construcao-viral.md](docs/construcao-viral.md) — análisis de `thenecohub/construcao-viral`: prompts, QA, slow-motion y tips virales que integramos
-- [docs/blender-and-3d.md](docs/blender-and-3d.md) — Blender headless, `EL4CTEO/blender-skills`, `rust-blender-mcp`, `sculta`, `baku` y límites
+- [docs/blender-and-3d.md](docs/blender-and-3d.md) — Blender headless, `EL4CTEO/blender-skills`, `baku` (instalado), `sculta`, `motionbricks`, `claude-code-templates` y límites
+- [docs/physics-and-destruction.md](docs/physics-and-destruction.md) — `physika`: física y destrucción standalone + add-on Blender
+- [docs/video-prompt-guides.md](docs/video-prompt-guides.md) — guía de prompts HappyWan (Alibaba) y portabilidad
 - [docs/rust-renderers.md](docs/rust-renderers.md) — alternativas Rust headless (`vello_cpu`, `resvg`, descartes y por qué)
 - [docs/troubleshooting.md](docs/troubleshooting.md) — problemas comunes y soluciones
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — atribuciones MIT de los repos upstream
@@ -117,8 +119,10 @@ bash tests/test-models.sh      # offline, opencode falso
 bash tests/test-slowmo.sh      # requiere ffmpeg/ffprobe
 RENDER_PYTHON=python3 REQUIRE_RENDER=1 bash tests/test-render.sh   # requiere playwright + ffmpeg
 REQUIRE_BLENDER=1 bash tests/test-blender.sh   # requiere blender 4.2+ y ffmpeg
+REQUIRE_PHYSIKA=1 bash tests/test-physika.sh   # requiere uv + red (physika[usd])
+REQUIRE_BAKU=1 bash tests/test-baku.sh         # requiere el binario ba (release Baku)
 ```
 
 ## Licencia
 
-MIT. Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Las skills upstream mantienen sus propias licencias MIT; `cinematic-video-remotion` usa Remotion, con licencia comercial para empresas grandes. Blender es GPL y no se distribuye en este repo; `examples/blender-first-video/scene.py` (usa `bpy`) se distribuye bajo GPL-3.0-or-later.
+MIT. Ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Las skills upstream mantienen sus propias licencias MIT; `cinematic-video-remotion` usa Remotion, con licencia comercial para empresas grandes. Blender y Baku son GPL y no se distribuyen ni vendorizan en este repo (se instalan por separado y se invocan como procesos externos); `examples/blender-first-video/scene.py` (usa `bpy`) se distribuye bajo GPL-3.0-or-later, y la skill de Baku se enlaza (symlink) en la carpeta del agente.
